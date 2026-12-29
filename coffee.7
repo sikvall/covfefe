@@ -4,20 +4,22 @@
 .\" Format: GNU troff / man(7) with tbl(1) tables.
 .\" Preview: man -l coffee.7
 .\"
-.TH COFFEE 7 "1998-04-01" "Linux Caffeine Manual" "Miscellaneous Information Manual"
-.ie c \[de] .ds DEG \[de]
-.el .ds DEG deg\~
+.TH COFFEE 7 "2026-12-29" "Linux Caffeine Manual" "Miscellaneous Information Manual"
+.fchar \[de] deg\~
+.fchar \[:a] a
 .SH NAME
 coffee \- botanical taxonomy, caffeine yields, preparation methods, and wetware stimulant interface
 .SH SYNOPSIS
 .B coffee
 .RB [ \-h | \-b ]
-.RB [ \-s
+.RB [ \-t
 .IR species ]
 .RB [ \-p
 .IR preparation ]
 .RB [ \-m
 .IR milk ]
+.RB [ \-s\c
+.RI [ n ]]
 .RB [ \-S
 .IR mug_size ]
 .RI [ cups ]
@@ -74,27 +76,28 @@ self-pollinating.
 .TP
 .B Habitat & Temperament
 Thrives at high altitudes (1,000\(en2,000\~m) in cool, stable tropical
-climates (15\(en24\~\*[DEG]C).
+climates (15\(en24\~\[de]C).
 Delicate, frost-intolerant, and chronically vulnerable to coffee leaf
 rust
 .RI ( "Hemileia vastatrix" )
 and the coffee berry borer.
-In Linux terms, Arabica is the hand-tuned Gentoo installation of
-coffee: finicky to compile, catastrophically broken by minor
-environmental drift, yet fiercely defended by purists.
+In Linux terms, Arabica is the Red\~Hat Linux installation of coffee:
+polished, dominant in polite company, and pampered by tooling, yet
+instantly plunged into RPM dependency hell by minor environmental
+drift.
 .TP
 .B Bean & Chemistry
 Elongated, oval bean with a curved S-shaped centre crease.
-Contains roughly
+Contains
 .B 1.2\(en1.5%
 caffeine by dry weight, roughly twice the sucrose (6\(en9%) and
-more lipids (15\(en17%) than Robusta, and lower chlorogenic acids
+more lipids (15\(en17%) than Robusta, with lower chlorogenic acids
 (5.5\(en8%).
 .TP
 .B Cup Profile
 Smooth, sweet, aromatic, with bright, lively acidity and flavour notes
 spanning berries, citrus, jasmine, caramel, and milk chocolate.
-Preferred for filter brews, single-origin pour-overs, and civilized
+Preferred for filter brews, single-origin pour-overs, and civilised
 mornings.
 .SS 2. Robusta (Coffea canephora)
 .TP
@@ -106,7 +109,7 @@ chromosomes) and cross-pollinated.
 .TP
 .B Habitat & Temperament
 Grows vigorously at low altitudes (0\(en800\~m) in hot, humid
-conditions (24\(en30\~\*[DEG]C) and shrugs off pests and fungi.
+conditions (24\(en30\~\[de]C) and shrugs off pests and fungi.
 Its resilience is chemical warfare: high concentrations of caffeine
 and chlorogenic acids function as a built-in natural insecticide.
 In Linux terms, Robusta is Slackware on an unkillable 486 in a broom
@@ -135,7 +138,7 @@ of commercial instant coffee.
 .SS 3. Liberica (Coffea liberica)
 .TP
 .B Share & Origin
-Less than 1\(en2% of global production.
+Less than 2% of global production (often closer to 1%).
 Native to West and Central Africa (notably Liberia), and famously
 cultivated in the Philippines (where it is revered as
 .IR "Kapeng Barako" )
@@ -146,11 +149,11 @@ Towering, hardy trees reaching 9\(en20\~m in height\(emoften requiring
 ladders to harvest\(emthat tolerate hot, humid lowlands and poor soils
 where Arabica would promptly file a bug report and die.
 In Linux terms, Liberica is Plan\~9 or GNU Hurd: mythologically rare,
-architecturally oversized, passionately evangelized by a tiny
+architecturally oversized, passionately evangelised by a tiny
 priesthood, and utterly baffling to everyone else in the break room.
 .TP
 .B Bean & Chemistry
-Conspicuously large, elongated, asymmetric, teardrop-shaped beans
+Conspicuously large, elongated, asymmetric, teardrop-shaped bean
 with a jagged crease and a slight hook at one end.
 Caffeine sits at approximately
 .B 1.2\(en1.5%
@@ -158,7 +161,7 @@ by dry weight\(emcomparable to or slightly below Arabica, despite its
 intimidating size.
 .TP
 .B Cup Profile
-Intensely polarizing.
+Intensely polarising.
 Bold, smoky, woody, and darkly floral, with unmistakable notes of
 jackfruit, dried dark fruit, and spice, backed by a syrupy body.
 First-time drinkers either swear lifelong allegiance or check whether
@@ -176,7 +179,7 @@ productive output as debating
 versus
 .BR emacs (1).
 .SH SPECIES COMPARISON
-The table below summarizes the operational specifications of the three
+The table below summarises the operational specifications of the three
 primary species:
 .PP
 .TS
@@ -184,14 +187,14 @@ tab(@);
 l l l l.
 Attribute@Arabica@Robusta@Liberica
 _
-Global share@60\(en70%@30\(en40%@< 1\(en2%
+Global share@60\(en70%@30\(en40%@< 2%
 Altitude (m)@1000\(en2000@0\(en800@0\(en600
 Caffeine (% dry)@1.2\(en1.5%@2.0\(en2.7%@1.2\(en1.5%
 Sugars / lipids@High@Low@Moderate
 Bean shape@Oval, S-crease@Round, straight@Large, hooked
 Acidity@Bright / high@Low@Low / tart
 Primary notes@Fruit, sweet@Earthy, bitter@Smoky, woody
-Sysadmin tier@Gentoo@Slackware@Plan 9 / Hurd
+Sysadmin tier@Red Hat@Slackware@Plan 9 / Hurd
 .TE
 .SH PREPARATIONS AND CAFFEINE CONTENT
 The total caffeine delivered to the user's bloodstream depends on the
@@ -234,7 +237,7 @@ generous serving volume and multi-minute contact time.
 The canonical workhorse for kernel compilations.
 .TP
 .B Espresso (Single, Double, Ristretto, Lungo)
-Water at ~92\(en94\~\*[DEG]C forced through finely ground, tamped coffee
+Water at 92\(en94\~\[de]C forced through finely ground, tamped coffee
 at ~9\~bar for 25\(en30 seconds.
 Highest caffeine
 .I concentration
@@ -263,14 +266,14 @@ directly into the cup, yielding rich body and a light sludge layer
 at the bottom of the mug.
 .TP
 .B Moka Pot (Stovetop)
-Steam pressure (~1.5\(en2\~bar) drives hot water upward through a
+Steam pressure (1.5\(en2\~bar) drives hot water upward through a
 medium-fine bed.
 Stronger than drip, softer than true 9-bar espresso, and famous for
 gurgling like an overheating SCSI disk when extraction completes.
 .TP
 .B Turkish / Greek / Ibrik
 Ultra-fine powder simmered in an unfiltered brass or copper pot.
-As immortalized in
+As immortalised in
 .BR c (1fun),
 this is the only type of coffee boiled deliberately; adding sugar or
 cardamom is advised to avoid grimaces.
@@ -293,17 +296,33 @@ startup latency and minimal hardware dependencies, traded against a
 modest caffeine dose and measurable emotional regret.
 .TP
 .B Decaffeinated
-Beans stripped of ~97\(en99% of their caffeine via Swiss Water,
+Beans stripped of 97\(en99% of their caffeine via Swiss Water,
 supercritical CO2, or solvent extraction.
 Not strictly zero caffeine, and widely regarded as a no-op; see
 .B BUGS
 regarding the deprecated
 .B \-d
 flag.
+.SS Grind and Extraction Parameters
+Typical desk-reference starting values (ratios are dry coffee to
+water by mass):
+.PP
+.TS
+tab(@);
+l l r r r.
+Method@Grind@Temp (\[de]C)@Time@Ratio
+_
+Turkish / Ibrik@Powder@90\(en95@2\(en3 min@1:10
+Espresso@Fine@92\(en94@25\(en30 s@1:2
+Moka pot@Med-fine@95\(en98@3\(en5 min@1:7
+Drip / Filter@Medium@92\(en96@3\(en5 min@1:16
+French press@Coarse@93\(en96@4 min@1:15
+Cold brew@Ex-coarse@4\(en20@12\(en24 h@1:8
+.TE
 .SH ROASTING AND EXTRACTION MYTHS
 .TP
 .B "Does dark roast have more caffeine than light roast?"
-Caffeine is remarkably heat-stable (melting around 235\(en238\~\*[DEG]C),
+Caffeine is remarkably heat-stable (melting around 235\(en238\~\[de]C),
 so very little is destroyed during normal roasting.
 However, darker roasting drives off moisture and expands bean volume,
 creating a measurement paradox:
@@ -325,7 +344,7 @@ caffeine.
 .RE
 .IP
 Moral: measuring coffee with scoops instead of a calibrated gram scale
-is equivalent to relying on uninitialized stack memory.
+is equivalent to relying on uninitialised stack memory.
 .TP
 .B "Does darker taste mean stronger stimulant?"
 No.
@@ -336,7 +355,7 @@ ashy dark-roast cup.
 .SH DOSAGE AND OVERDOSE
 Caffeine has an average human plasma half-life of roughly
 .B 4\(en6 hours
-(longer in slow CYP1A2 metabolizers; shorter in smokers).
+(longer in slow CYP1A2 metabolisers; shorter in smokers).
 A 16:00 double espresso therefore leaves roughly half its payload
 still polling your adenosine receptors at 21:00\(en22:00.
 .TP
@@ -347,18 +366,18 @@ Adequate for reading email; insufficient for
 .TP
 .B "100\(en200 mg"
 Nominal operating range.
-Restores syntax highlighting in human visual cortex.
+Restores syntax highlighting in the human visual cortex.
 .TP
 .B "300\(en400 mg/day"
 Recommended daily ceiling for healthy adults (EFSA / FDA).
 Optimal for emergency hotfixes and release freezes.
 .TP
 .B "> 500 mg (single session)"
-Entering overclocked territory: tachycardia, trembling hands,
-audible colours, typing at 160\~WPM while introducing subtle off-by-one
-bugs in every third commit.
+Overclocked territory: tachycardia, trembling hands, audible colours,
+and typing at 160\~WPM while introducing subtle off-by-one bugs in
+every third commit.
 .TP
-.B "LD50 (~150\(en200 mg/kg)"
+.B "LD50 (150\(en200 mg/kg)"
 Approximately 10\(en14\~g of pure caffeine for a 70\~kg adult, or
 roughly 80\(en120 mugs of brewed coffee consumed in one sitting.
 In practice, water intoxication or catastrophic bladder overflow
@@ -391,8 +410,8 @@ where
 is recommended for deadlines and
 .I goat
 leaves the implementation to your imagination), sugar counts
-.RB ( \-s
-.IR n ),
+.RB ( \-s\c
+.RI [ n ]),
 and mug sizes
 .RB ( \-S
 .IR 1 \(en 6 ;
@@ -424,7 +443,8 @@ Adding crushed green cardamom pods to Turkish or Moka preparations
 softens perceived harshness; pairing caffeine with L-theanine (or
 simply drinking water alongside espresso) reduces jitter without
 throttling throughput; grinding whole beans immediately before
-brewing prevents volatile aromatic oxidation within 15 minutes.
+brewing preserves volatile aromatics that otherwise oxidise within
+15 minutes.
 .SH OPTIONS
 For compatibility with historical
 .BR coffee (1)
@@ -444,8 +464,10 @@ Recommended only when invoked via
 .BR sudo (8)
 for upper management.
 .TP
-.BI \-s " species"
-Select bean species:
+.BI \-t " species"
+Select bean species (following the historical
+.BR coffee (1)
+type flag):
 .IR arabica ,
 .IR robusta ,
 .IR liberica ,
@@ -475,17 +497,60 @@ Milk additive:
 or
 .IR goat .
 .TP
+.BR \-s [\fIn\fR]
+Specify the number of sugars (compatible with
+.BR c (1fun)).
+Omitted defaults to zero; passing
+.B \-s
+without a number defaults to one.
+Excessively large values trigger dental and metabolic warnings.
+.TP
 .BI \-S " size"
 Vessel capacity from
 .B 1
 (demitasse) to
 .B 6
 (industrial bucket).
+.SH EXAMPLES
+Brew two hot mugs of single-origin Arabica filter coffee:
+.PP
+.RS
+.EX
+coffee \-h \-t arabica \-p drip 2
+.EE
+.RE
+.PP
+Emergency 03:00 production outage recovery (two double Robusta
+espressos, no milk):
+.PP
+.RS
+.EX
+coffee \-h \-t robusta \-p doppio \-m none 2
+.EE
+.RE
+.PP
+Deliberately boiled Turkish coffee with two sugars:
+.PP
+.RS
+.EX
+coffee \-h \-p turkish \-s2 1
+.EE
+.RE
+.PP
+Execute
+.B coffee
+on behalf of upper management:
+.PP
+.RS
+.EX
+sudo coffee \-b 1
+.EE
+.RE
 .SH ENVIRONMENT
 .TP
 .B COFFEE_SPECIES
 Default species if
-.B \-s
+.B \-t
 is omitted (defaults to
 .IR arabica ,
 falling back to
@@ -515,7 +580,7 @@ Per-user default species, grind setting, and milk preferences.
 .SH EXIT STATUS
 .TP
 .B 0
-Fresh cup dispensed; wetware clock synchronized.
+Fresh cup dispensed; wetware clock synchronised.
 .TP
 .B 1
 Carafe empty; perpetrator left 10\~ml to avoid resetting the pot.
@@ -538,7 +603,7 @@ requires leaving the keyboard, which interrupts flow state.
 .IP \(bu 2
 A
 .B \-d
-(decaf) option existed in earlier releases but was removed after
+(decaf) option existed in earlier releases but was removed following
 threatened litigation arising from an unfortunate practical joke
 involving misuse during a production kernel upgrade.
 .IP \(bu 2
@@ -575,3 +640,8 @@ Reconstructed and expanded for modern terminals.
 RFC\~2324,
 .I "Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)"
 (1 April 1998).
+.SH AUTHOR
+T\[:a]pp-Anders Sikvall <anders@sikvall.se>
+.SH COLOPHON
+Freely after an old man page from the 1990s that I have tried to
+recreate to the best of my memory from those days.

@@ -11,7 +11,7 @@ its rumoured enhancements.
 During research across surviving 1990s Linux and Usenet archives, no single
 verbatim manpage turned up containing *all* of the remembered elements in one
 file. Instead, those threads live across several beloved 1990s classics that
-this reconstruction synthesizes:
+this reconstruction synthesises:
 
 - **`c(1fun)`** from `asr-manpages` (Nick Williams, late 1990s) -- the GNU
   Drink Utilities soft-drink generator (including milk types, Turkish coffee,
@@ -44,10 +44,14 @@ Lint with GNU `groff` (both UTF-8 and ASCII targets, all warnings enabled):
 make check
 ```
 
-Render a plain-text copy (`coffee.7.txt`):
+Render formatted copies (`txt`, `ps`, `pdf`, or `html`), and clean up exports:
 
 ```sh
 make txt
+make ps
+make pdf
+make html
+make clean
 ```
 
 Install for your own user (no `sudo` required, provided `~/.local/share/man` is
