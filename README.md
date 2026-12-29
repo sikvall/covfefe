@@ -44,9 +44,12 @@ Lint with GNU `groff` (both UTF-8 and ASCII targets, all warnings enabled):
 make check
 ```
 
-Render formatted copies (`txt`, `ps`, `pdf`, or `html`), and clean up exports:
+Render all formats supported by the tools installed on your system (`txt`,
+`ps`, `pdf`, `html`) and display the manpage, build individual formats, or
+clean up exports:
 
 ```sh
+make all
 make txt
 make ps
 make pdf

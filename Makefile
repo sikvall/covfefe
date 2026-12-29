@@ -2,9 +2,30 @@ PREFIX ?= /usr/local
 MANDIR ?= $(PREFIX)/share/man/man7
 MANPAGE = coffee.7
 
-.PHONY: view check txt ps pdf html install uninstall clean
+HAS_GROPS  := $(shell command -v grops 2>/dev/null)
+HAS_GROPDF := $(shell command -v gropdf 2>/dev/null)
+HAS_PS2PDF := $(shell command -v ps2pdf 2>/dev/null)
+HAS_GROHTML := $(shell command -v grohtml 2>/dev/null)
+HAS_PANDOC := $(shell command -v pandoc 2>/dev/null)
+
+FORMATS := txt
+ifneq ($(HAS_GROPS),)
+FORMATS += ps
+endif
+ifneq ($(HAS_GROPDF)$(if $(HAS_GROPS),$(HAS_PS2PDF)),)
+FORMATS += pdf
+endif
+ifneq ($(HAS_GROHTML)$(HAS_PANDOC),)
+FORMATS += html
+endif
+
+.PHONY: view all check txt ps pdf html install uninstall clean
 
 view: $(MANPAGE)
+	man -l $(MANPAGE)
+
+all: $(FORMATS)
+	@echo "Built available formats: $(FORMATS)"
 	man -l $(MANPAGE)
 
 check: $(MANPAGE)
@@ -14,35 +35,40 @@ check: $(MANPAGE)
 		if [ -n "$$out" ]; then echo "$$out"; exit 1; fi
 	@echo "OK: $(MANPAGE) passed groff UTF-8 and ASCII checks with zero warnings."
 
-txt: $(MANPAGE)
-	groff -t -man -Tutf8 $(MANPAGE) | col -bx > $(MANPAGE).txt
-	@echo "Rendered $(MANPAGE).txt"
+txt: $(MANPAGE).txt
+ps: $(MANPAGE).ps
+pdf: $(MANPAGE).pdf
+html: $(MANPAGE).html
 
-ps: $(MANPAGE)
-	groff -t -man -Tps $(MANPAGE) > $(MANPAGE).ps
-	@echo "Rendered $(MANPAGE).ps"
+$(MANPAGE).txt: $(MANPAGE)
+	groff -t -man -Tutf8 $(MANPAGE) | col -bx > $@
+	@echo "Rendered $@"
 
-pdf: $(MANPAGE)
+$(MANPAGE).ps: $(MANPAGE)
+	groff -t -man -Tps $(MANPAGE) > $@
+	@echo "Rendered $@"
+
+$(MANPAGE).pdf: $(MANPAGE)
 	@if command -v gropdf >/dev/null 2>&1; then \
-		groff -t -man -Tpdf $(MANPAGE) > $(MANPAGE).pdf; \
-	elif command -v ps2pdf >/dev/null 2>&1; then \
-		groff -t -man -Tps $(MANPAGE) | ps2pdf - $(MANPAGE).pdf; \
+		groff -t -man -Tpdf $(MANPAGE) > $@; \
+	elif command -v grops >/dev/null 2>&1 && command -v ps2pdf >/dev/null 2>&1; then \
+		groff -t -man -Tps $(MANPAGE) | ps2pdf - $@; \
 	else \
-		echo "Error: install gropdf (groff) or ps2pdf (ghostscript) to build PDF." >&2; \
+		echo "Error: install gropdf (groff) or grops+ps2pdf (ghostscript) to build PDF." >&2; \
 		exit 1; \
 	fi
-	@echo "Rendered $(MANPAGE).pdf"
+	@echo "Rendered $@"
 
-html: $(MANPAGE)
+$(MANPAGE).html: $(MANPAGE)
 	@if command -v grohtml >/dev/null 2>&1; then \
-		groff -t -man -Thtml $(MANPAGE) > $(MANPAGE).html; \
+		groff -t -man -Thtml $(MANPAGE) > $@; \
 	elif command -v pandoc >/dev/null 2>&1; then \
-		pandoc -s -f man -t html --metadata title="COFFEE(7)" $(MANPAGE) -o $(MANPAGE).html; \
+		pandoc -s -f man -t html --metadata title="COFFEE(7)" $(MANPAGE) -o $@; \
 	else \
 		echo "Error: install grohtml (groff) or pandoc to build HTML." >&2; \
 		exit 1; \
 	fi
-	@echo "Rendered $(MANPAGE).html"
+	@echo "Rendered $@"
 
 install: $(MANPAGE)
 	install -d $(DESTDIR)$(MANDIR)
