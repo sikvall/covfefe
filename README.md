@@ -6,6 +6,10 @@ Liberica), their botanical and flavour differences, caffeine yields across
 different preparations, dosage/roast facts, and classic Unix/Linux humour with
 its rumoured enhancements.
 
+The authoritative source is `coffee.md` (Markdown). Edit `coffee.md` and use
+`make` to generate `coffee.7` and all other output formats (`txt`, `ps`, `pdf`,
+`html`).
+
 ## Historical Note
 
 During research across surviving 1990s Linux and Usenet archives, no single
@@ -30,31 +34,36 @@ this reconstruction synthesises:
 
 ## Usage
 
-Preview the formatted manpage directly without installing:
+Edit `coffee.md`, then regenerate and preview the manpage:
 
 ```sh
-man -l coffee.7
-# or
 make view
 ```
 
-Lint with GNU `groff` (both UTF-8 and ASCII targets, all warnings enabled):
-
-```sh
-make check
-```
-
-Render all formats supported by the tools installed on your system (`txt`,
-`ps`, `pdf`, `html`) and display the manpage, build individual formats, or
-clean up exports:
+Build `coffee.7` and all formats supported by the tools installed on your system
+(`man`, `txt`, `ps`, `pdf`, `html`) and display the manpage:
 
 ```sh
 make all
+```
+
+Build individual formats or clean up generated files:
+
+```sh
+make man
 make txt
 make ps
 make pdf
 make html
-make clean
+make clean      # removes txt, ps, pdf, html exports
+make distclean  # also removes generated coffee.7
+```
+
+Lint the generated `coffee.7` with GNU `groff` (both UTF-8 and ASCII targets,
+all warnings enabled):
+
+```sh
+make check
 ```
 
 Install for your own user (no `sudo` required, provided `~/.local/share/man` is
